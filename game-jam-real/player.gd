@@ -4,6 +4,12 @@ const BIG_RADIUS : float = 16
 const SMALL_RADIUS : float = 8
 const ART = preload("res://player.png")
 
+enum size {
+	BIG,
+	SMALL
+}
+@export var current_size : size = size.BIG;
+
 @export var speed : Vector2 = Vector2(0, 0)
 @export var compressed_speed = Vector2(120, 0)
 
@@ -38,7 +44,7 @@ func _ready():
 	$Sprite2D.set_region_enabled(true);
 	$Sprite2D.set_region_rect(Rect2(0, 0, 32, 32))
 	$Sprite2D.texture = ART
-	set_size(BIG_RADIUS)
+	set_size(size.BIG)
 
 func _physics_process(delta : float):
 	if position.y > 2000:
@@ -87,7 +93,7 @@ func _physics_process(delta : float):
 func animate(dx : float):
 	dx_accumulator += dx;
 	var diameter : float = $CollisionShape2D.shape.radius * 2.0;
-	var dx_required : float = (PI * diameter) * 4.0
+	var dx_required : float = (PI * diameter) * 4.0;
 	if (abs(dx_accumulator) >= dx_required):
 		if (dx_accumulator > 0.0):
 			frame = (frame + 1) % NUM_FRAMES;
@@ -96,21 +102,24 @@ func animate(dx : float):
 		dx_accumulator = 0.0
 	
 	
-	var x_offset : float = frame * diameter * 2;
+	var x_offset : float = frame * diameter;
 	charge_percent = energy / max_energy;
 	charge_state = int(fmod(charge_percent, 25.0))
-	var y_offset : float = diameter * (charge_state * 2.0) + (diameter * 2 - 8 if diameter < 32.0 else 0.0);
-	$Sprite2D.set_region_rect(Rect2(x_offset, y_offset, diameter * 2, diameter * 2));
+	var y_offset : float = diameter * (charge_state) + (48.0 if diameter < 32.0 else 0.0);
+	$Sprite2D.set_region_rect(Rect2(x_offset, y_offset, diameter, diameter));
 	
 
-func set_size(radius):
+func set_size(new_size : size):
+	current_size = new_size;
+	var radius : float = 16.0 if new_size == size.BIG else 8.0;
+	
+	$Sprite2D.scale = Vector2.ONE
 	$CollisionShape2D.shape.radius = radius
-	$Sprite2D.scale = Vector2.ONE * 16.0 * (radius * 2) / $Sprite2D.texture.get_width()
 
 func shrink():
 	if is_on_floor():
 		position.y += BIG_RADIUS - SMALL_RADIUS
-	set_size(SMALL_RADIUS)
+	set_size(size.SMALL)
 
 func puff_up():
 	var broke_wall : bool = false
@@ -131,7 +140,7 @@ func puff_up():
 			push -= dir * squeeze
 
 	position += push
-	set_size(BIG_RADIUS)
+	set_size(size.BIG)
 	if !broke_wall:
 		velocity += push * push_strength * (1 + energy * energy_bonus)
 	energy = 0
