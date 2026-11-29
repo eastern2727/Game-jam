@@ -8,6 +8,8 @@ enum size {
 	BIG,
 	SMALL
 }
+@export var bounce: float = 0.3
+@export var min_bounce: float = 250.0
 @export var current_size : size = size.BIG;
 
 @export var speed : Vector2 = Vector2(0, 0)
@@ -20,7 +22,7 @@ enum size {
 @export var hard_hit_threshold : float = 450.0
 @export var energy_bonus : float = 0.004
 @export var energy : float = 0.0
-@export var impact_energy : float = 0.6
+@export var impact_energy : float = 1.5
 @export var max_energy : float = 1000.0
 @export var energy_decay : float = 5.0
 
@@ -78,13 +80,17 @@ func _physics_process(delta : float):
 	
 	var speed_before_hit = velocity
 	move_and_slide()
+	var bounced = false
 
 	for i : int in get_slide_collision_count():
 		var hit = get_slide_collision(i)
 		var relative_speed = speed_before_hit - hit.get_collider_velocity()
 		var hit_strength = -relative_speed.dot(hit.get_normal())
-		if hit_strength >= hard_hit_threshold:
+		if hit_strength >= hard_hit_threshold and not bounced:
 			energy += (hit_strength - hard_hit_threshold) * impact_energy
+		if hit_strength> min_bounce and not bounced:
+			velocity+=hit.get_normal() *hit_strength*bounce
+			bounced = true
 	
 	energy = min(energy, max_energy)
 

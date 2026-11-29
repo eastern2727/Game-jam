@@ -13,6 +13,7 @@ radius = 60.0
 script = ExtResource("1_onrkg")
 speed = Vector2(250, 0)
 compressed_speed = Vector2(200, 0)
+hard_hit_threshold = 400.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1499823529]
 scale = Vector2(2, 2)
