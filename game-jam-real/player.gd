@@ -10,7 +10,7 @@ enum size {
 }
 @export var bounce: float = 0.3
 @export var min_bounce: float = 250.0
-@export var current_size : size = size.BIG;
+var current_size : size = size.BIG;
 
 @export var speed : Vector2 = Vector2(0, 0)
 @export var compressed_speed = Vector2(120, 0)
@@ -21,7 +21,7 @@ enum size {
 
 @export var hard_hit_threshold : float = 450.0
 @export var energy_bonus : float = 0.004
-@export var energy : float = 0.0
+var energy : float = 0.0
 @export var impact_energy : float = 1.5
 @export var max_energy : float = 1000.0
 @export var energy_decay : float = 5.0
@@ -29,11 +29,11 @@ enum size {
 @export var friction: float = 150.0
 @export var drift : float = 150.0
 
-@export var frame : int = 0
+var frame : int = 0
 const NUM_FRAMES : int = 4;
 var dx_accumulator : float = 0.0;
 var last_target_x : float = 0.0;
-@export var charge_percent : float = 0.0
+var charge_percent : float = 0.0
 enum chargestate {
 	none,
 	low,
@@ -56,14 +56,15 @@ func _physics_process(delta : float):
 	velocity.y += gravity * delta
 	
 	var direction_x : float = Input.get_axis("left", "right")
+	var top_speed : Vector2 = speed
 	if Input.is_action_pressed("compress"):
-		speed = compressed_speed
+		top_speed = compressed_speed
 	if Input.is_action_just_pressed("compress"):
 		shrink()
 	if Input.is_action_just_released("compress"):
 		puff_up()
 
-	var target_x : float = speed.x * direction_x
+	var target_x : float = top_speed.x * direction_x
 	var accel : float = 1200.0
 	if direction_x == 0.0 and is_on_floor():
 		target_x = get_floor_normal().x * drift
