@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
-const BIG_RADIUS : float = 16
-const SMALL_RADIUS : float = 8
+const BIG_RADIUS : float = 32
+const SMALL_RADIUS : float = 16
 const ART = preload("res://player.png")
 
 enum size {
@@ -93,6 +93,7 @@ func _physics_process(delta : float):
 func animate(dx : float):
 	dx_accumulator += dx;
 	var diameter : float = $CollisionShape2D.shape.radius * 2.0;
+	var frame_size : float = 32 if current_size == size.BIG else 16
 	var dx_required : float = (PI * diameter) * 4.0;
 	if (abs(dx_accumulator) >= dx_required):
 		if (dx_accumulator > 0.0):
@@ -102,18 +103,18 @@ func animate(dx : float):
 		dx_accumulator = 0.0
 	
 	
-	var x_offset : float = frame * diameter;
+	var x_offset : float = (0 if current_size == size.BIG else 16) +frame * 32; 
 	charge_percent = energy / max_energy;
-	charge_state = int(fmod(charge_percent, 25.0))
-	var y_offset : float = diameter * (charge_state) + (48.0 if diameter < 32.0 else 0.0);
-	$Sprite2D.set_region_rect(Rect2(x_offset, y_offset, diameter, diameter));
+	charge_state = clampi(floori(charge_percent * 4), 0, 3) as chargestate
+	var y_offset : float = (3 - charge_state) * 64 + (0 if current_size == size.BIG else 48);
+	$Sprite2D.set_region_rect(Rect2(x_offset, y_offset, frame_size, frame_size));
 	
 
 func set_size(new_size : size):
 	current_size = new_size;
-	var radius : float = 16.0 if new_size == size.BIG else 8.0;
+	var radius : float = BIG_RADIUS if new_size == size.BIG else SMALL_RADIUS;
 	
-	$Sprite2D.scale = Vector2.ONE
+	$Sprite2D.scale = Vector2.ONE*2
 	$CollisionShape2D.shape.radius = radius
 
 func shrink():
