@@ -50,6 +50,7 @@ position = Vector2(-749, 986)
 
 [node name="Player" parent="." unique_id=681009790 instance=ExtResource("1_ig7tw")]
 position = Vector2(225, 300)
+blast_strength = 1.0
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2139852630]
 position = Vector2(255, 449)
@@ -141,10 +142,10 @@ position = Vector2(3409, 155)
 shape = SubResource("RectangleShape2D_fcnqv")
 
 [node name="ColorRect" type="ColorRect" parent="StaticBody2D/CollisionShape2D7" unique_id=1037097518]
-offset_left = -33.0
-offset_top = -178.0
-offset_right = 40.0
-offset_bottom = 187.0
+offset_left = -35.0
+offset_top = -150.0
+offset_right = 38.0
+offset_bottom = 215.0
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D12" type="CollisionShape2D" parent="StaticBody2D" unique_id=292741630]
