@@ -27,7 +27,7 @@ size = Vector2(769.5, 53.5)
 size = Vector2(70, 352)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7numd"]
-size = Vector2(1142.25, 26)
+size = Vector2(2179, 26)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p1u0y"]
 size = Vector2(111, 670.625)
@@ -37,10 +37,10 @@ size = Vector2(111, 670.625)
 [node name="Node2D" type="Node2D" unique_id=2011774588]
 
 [node name="Hammer" parent="." unique_id=281190009 instance=ExtResource("2_hammer")]
-position = Vector2(-965, 194)
+position = Vector2(3253, 59)
 
 [node name="PowerHammer" parent="." unique_id=1150160019 instance=ExtResource("3_power")]
-position = Vector2(1175, 169)
+position = Vector2(1175, 78)
 
 [node name="FloatingPlatformH" parent="." unique_id=35600606 instance=ExtResource("4_platform_h")]
 position = Vector2(2162, 761)
@@ -49,7 +49,7 @@ position = Vector2(2162, 761)
 position = Vector2(-749, 986)
 
 [node name="Player" parent="." unique_id=681009790 instance=ExtResource("1_ig7tw")]
-position = Vector2(225, 300)
+position = Vector2(160, 67)
 blast_strength = 1.0
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2139852630]
@@ -107,9 +107,9 @@ shape = SubResource("RectangleShape2D_57qmd")
 
 [node name="ColorRect" type="ColorRect" parent="StaticBody2D/CollisionShape2D5" unique_id=1991818074]
 offset_left = -35.0
-offset_top = -107.0
+offset_top = -108.0
 offset_right = 40.0
-offset_bottom = 105.0
+offset_bottom = 104.0
 color = Color(0.5019608, 0.5019608, 0.5019608, 1)
 metadata/_edit_use_anchors_ = true
 
@@ -118,10 +118,10 @@ position = Vector2(3040, 30)
 shape = SubResource("RectangleShape2D_3gngh")
 
 [node name="ColorRect" type="ColorRect" parent="StaticBody2D/CollisionShape2D6" unique_id=1846588962]
-offset_left = -403.25
-offset_top = -25.25
-offset_right = 386.75
-offset_bottom = 40.0
+offset_left = -396.0
+offset_top = -27.0
+offset_right = 394.0
+offset_bottom = 38.25
 color = Color(0.5019608, 0.5019608, 0.5019608, 1)
 metadata/_edit_use_anchors_ = true
 
@@ -138,25 +138,26 @@ color = Color(0.5019608, 0.5019608, 0.5019608, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D" unique_id=1812468767]
-position = Vector2(3409, 155)
+position = Vector2(3408, 179)
 shape = SubResource("RectangleShape2D_fcnqv")
 
 [node name="ColorRect" type="ColorRect" parent="StaticBody2D/CollisionShape2D7" unique_id=1037097518]
 offset_left = -35.0
-offset_top = -150.0
+offset_top = -176.0
 offset_right = 38.0
-offset_bottom = 215.0
+offset_bottom = 189.0
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D12" type="CollisionShape2D" parent="StaticBody2D" unique_id=292741630]
-position = Vector2(4190, -677)
+position = Vector2(4134, -1173)
 shape = SubResource("RectangleShape2D_7numd")
 
 [node name="ColorRect" type="ColorRect" parent="StaticBody2D/CollisionShape2D12" unique_id=166978522]
-offset_left = -576.875
-offset_top = -12.0
-offset_right = 567.125
-offset_bottom = 28.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D8" type="CollisionShape2D" parent="StaticBody2D" unique_id=1046377415]
@@ -216,10 +217,10 @@ text = "Restart"
 script = ExtResource("11_efxa6")
 
 [node name="Label" type="Label" parent="." unique_id=1322820027]
-offset_left = 459.0
-offset_top = 149.0
-offset_right = 981.0
-offset_bottom = 254.0
+offset_left = 311.0
+offset_top = 118.0
+offset_right = 833.0
+offset_bottom = 223.0
 theme = SubResource("Theme_6kesf")
 theme_override_font_sizes/font_size = 37
 text = "A + D to move

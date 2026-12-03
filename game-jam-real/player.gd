@@ -20,7 +20,7 @@ var current_size : size = size.BIG;
 @export var push_strength : float = 10.0
 
 @export var hard_hit_threshold : float = 450.0
-@export var energy_bonus : float = 0.008
+@export var energy_bonus : float = 0.004
 var energy : float = 0.0
 @export var impact_energy : float = 2.0
 @export var max_energy : float = 1000.0

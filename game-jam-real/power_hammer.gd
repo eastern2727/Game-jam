@@ -6,6 +6,7 @@ extends AnimatableBody2D
 @export var wait : float = 0.5
 
 func _ready():
+	
 	var tween = create_tween().set_loops().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.tween_property(self, "position:y", position.y + drop, slam_time).set_delay(wait)
 	tween.tween_property(self, "position:y", position.y, rise_time)
