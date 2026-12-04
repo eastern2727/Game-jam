@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" path="res://floating_platform_h.tscn" id="4_platform_h"]
 [ext_resource type="PackedScene" path="res://floating_platform_v.tscn" id="4_platform_v"]
 [ext_resource type="PackedScene" path="res://spinny.tscn" id="5_spinner"]
+[ext_resource type="Texture2D" uid="uid://cxdix2sd7b28f" path="res://tips.png" id="9_4c57u"]
+[ext_resource type="Script" uid="uid://ct2y3r84g61wn" path="res://tips.gd" id="9_kek77"]
 [ext_resource type="Script" uid="uid://dkd7ilwcxwm5y" path="res://restart.gd" id="11_efxa6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
@@ -33,8 +35,6 @@ size = Vector2(2179, 26)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p1u0y"]
 size = Vector2(111, 670.625)
 
-[sub_resource type="Theme" id="Theme_6kesf"]
-
 [node name="Node2D" type="Node2D" unique_id=2011774588]
 
 [node name="Parallax2D" parent="." unique_id=695136290 instance=ExtResource("1_5vw27")]
@@ -43,7 +43,7 @@ size = Vector2(111, 670.625)
 position = Vector2(3253, 59)
 
 [node name="PowerHammer" parent="." unique_id=1150160019 instance=ExtResource("3_power")]
-position = Vector2(1174, 184)
+position = Vector2(973, 157)
 
 [node name="FloatingPlatformH" parent="." unique_id=35600606 instance=ExtResource("4_platform_h")]
 position = Vector2(2162, 761)
@@ -52,7 +52,7 @@ position = Vector2(2162, 761)
 position = Vector2(-749, 986)
 
 [node name="Player" parent="." unique_id=681009790 instance=ExtResource("1_ig7tw")]
-position = Vector2(433, 71)
+position = Vector2(203, 285)
 blast_strength = 1.0
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2139852630]
@@ -219,33 +219,23 @@ offset_bottom = 106.0
 text = "Restart"
 script = ExtResource("11_efxa6")
 
-[node name="Label" type="Label" parent="." unique_id=1322820027]
-offset_left = 311.0
-offset_top = 118.0
-offset_right = 833.0
-offset_bottom = 223.0
-theme = SubResource("Theme_6kesf")
-theme_override_font_sizes/font_size = 37
-text = "A + D to move
-(Or Left and Right arrow keys"
+[node name="Tip 1" type="Sprite2D" parent="." unique_id=1945869670]
+position = Vector2(440, 171)
+texture = ExtResource("9_4c57u")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 32)
+script = ExtResource("9_kek77")
 
-[node name="Label2" type="Label" parent="." unique_id=1924095896]
-offset_left = 1370.0
-offset_top = 183.0
-offset_right = 2070.0
-offset_bottom = 342.0
-theme = SubResource("Theme_6kesf")
-theme_override_font_sizes/font_size = 37
-text = "You can't jump...
-But you can compress and uncompress
-(Space)"
+[node name="Tip 2" type="Sprite2D" parent="." unique_id=1868769568]
+position = Vector2(1448, 233)
+texture = ExtResource("9_4c57u")
+region_enabled = true
+region_rect = Rect2(0, 32, 128, 32)
+script = ExtResource("9_kek77")
 
-[node name="Label3" type="Label" parent="." unique_id=543525851]
-offset_left = 2190.0
-offset_top = 436.0
-offset_right = 2890.0
-offset_bottom = 541.0
-theme = SubResource("Theme_6kesf")
-theme_override_font_sizes/font_size = 37
-text = "You can store potential energy
-In order to jump higher"
+[node name="Tip 3" type="Sprite2D" parent="." unique_id=1418912442]
+position = Vector2(2564, 207)
+texture = ExtResource("9_4c57u")
+region_enabled = true
+region_rect = Rect2(0, 64, 128, 64)
+script = ExtResource("9_kek77")
