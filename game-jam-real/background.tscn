@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cdg5e1yhagvi5"]
+
+[ext_resource type="Script" uid="uid://cnhhi8atb468" path="res://background.gd" id="1_oabld"]
+
+[node name="Parallax2D" type="Parallax2D" unique_id=695136290]
+repeat_size = Vector2(1920, 1080)
+autoscroll = Vector2(20, 20)
+repeat_times = 400
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1834264014]
+script = ExtResource("1_oabld")
