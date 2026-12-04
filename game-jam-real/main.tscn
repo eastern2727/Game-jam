@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c2tkk3sxl8m3c"]
 
+[ext_resource type="Script" uid="uid://cnhhi8atb468" path="res://background.gd" id="1_5vw27"]
 [ext_resource type="PackedScene" uid="uid://d3gcteqirkqu0" path="res://player.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://mup4unljiejx" path="res://hammer.tscn" id="2_hammer"]
 [ext_resource type="PackedScene" path="res://power_hammer.tscn" id="3_power"]
@@ -36,11 +37,19 @@ size = Vector2(111, 670.625)
 
 [node name="Node2D" type="Node2D" unique_id=2011774588]
 
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=2114803805]
+repeat_size = Vector2(1920, 1080)
+autoscroll = Vector2(20, 20)
+repeat_times = 400
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=326971549]
+script = ExtResource("1_5vw27")
+
 [node name="Hammer" parent="." unique_id=281190009 instance=ExtResource("2_hammer")]
 position = Vector2(3253, 59)
 
 [node name="PowerHammer" parent="." unique_id=1150160019 instance=ExtResource("3_power")]
-position = Vector2(1175, 78)
+position = Vector2(1174, 184)
 
 [node name="FloatingPlatformH" parent="." unique_id=35600606 instance=ExtResource("4_platform_h")]
 position = Vector2(2162, 761)
@@ -49,7 +58,7 @@ position = Vector2(2162, 761)
 position = Vector2(-749, 986)
 
 [node name="Player" parent="." unique_id=681009790 instance=ExtResource("1_ig7tw")]
-position = Vector2(160, 67)
+position = Vector2(433, 71)
 blast_strength = 1.0
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2139852630]
