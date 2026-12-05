@@ -13,9 +13,9 @@ shape = SubResource("zone")
 
 [node name="WinLabel" type="Label" parent="."]
 visible = false
-offset_left = -400.0
+offset_left = -100.0
 offset_top = -330.0
-offset_right = 400.0
+offset_right = 700.0
 offset_bottom = -170.0
 theme_override_colors/font_outline_color = Color(0.37254903, 0.8039216, 0.89411765, 1)
 theme_override_constants/outline_size = 20
