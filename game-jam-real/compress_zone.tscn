@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://4f5uy5m62y80"]
+
+[ext_resource type="Script" uid="uid://bncbwqyeag3ca" path="res://compress_zone.gd" id="1_zone"]
+
+[sub_resource type="RectangleShape2D" id="zone"]
+size = Vector2(562, 64)
+
+[node name="CompressZone" type="Area2D" unique_id=1703465811]
+script = ExtResource("1_zone")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=590899919]
+position = Vector2(49, 0)
+shape = SubResource("zone")

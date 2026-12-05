@@ -34,6 +34,7 @@ const NUM_FRAMES : int = 4;
 var dx_accumulator : float = 0.0;
 var last_target_x : float = 0.0;
 var charge_percent : float = 0.0
+var squeezed : bool = false
 enum chargestate {
 	none,
 	low,
@@ -59,11 +60,12 @@ func _physics_process(delta : float):
 	
 	var direction_x : float = Input.get_axis("left", "right")
 	var top_speed : Vector2 = speed
-	if Input.is_action_pressed("compress"):
+	var compressing : bool = Input.is_action_pressed("compress") or squeezed
+	if compressing:
 		top_speed = compressed_speed
-	if Input.is_action_just_pressed("compress"):
+	if compressing and current_size == size.BIG:
 		shrink()
-	if Input.is_action_just_released("compress"):
+	if not compressing and current_size == size.SMALL:
 		puff_up()
 
 	var target_x : float = top_speed.x * direction_x
