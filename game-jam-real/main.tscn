@@ -140,7 +140,8 @@ offset_right = 10065.0
 offset_bottom = 1119.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
-text = "Try launching from the corner (with full potential)"
+text = "Try launching from the corner with full potential
+(without holding any keys)"
 autowrap_mode = 2
 
 [node name="TipTrigger" parent="." unique_id=885427620 node_paths=PackedStringArray("tip") instance=ExtResource("14_tip")]
