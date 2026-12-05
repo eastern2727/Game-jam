@@ -12,7 +12,7 @@ const ART = preload("res://hammer.png")
 func _ready():
 	$Sprite2D.texture = ART
 	$Sprite2D.set_region_enabled(true);
-	$Sprite2D.set_region_rect(Rect2(0, 0, 64, 64))
+	$Sprite2D.set_region_rect(Rect2(64 * RandomNumberGenerator.new().randi_range(0, 1), 320, 64, 64))
 	
 	var tween = create_tween().set_loops().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.tween_interval(wait)
