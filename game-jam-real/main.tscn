@@ -90,7 +90,7 @@ position = Vector2(4019, 809)
 position = Vector2(9260, 659)
 
 [node name="Hammer" parent="." unique_id=281190009 instance=ExtResource("2_hammer")]
-position = Vector2(5058, 851)
+position = Vector2(5082, 762)
 
 [node name="Spinner" parent="." unique_id=1447853468 instance=ExtResource("5_spinner")]
 position = Vector2(8224, 1005)
