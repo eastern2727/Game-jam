@@ -43,13 +43,15 @@ enum chargestate {
 var charge_state : chargestate = chargestate.none;
 
 func _ready():
+	if GameState.checkpoint != null:
+		global_position = GameState.checkpoint
 	$Sprite2D.set_region_enabled(true);
 	$Sprite2D.set_region_rect(Rect2(0, 0, 32, 32))
 	$Sprite2D.texture = ART
 	set_size(size.BIG)
 
 func _physics_process(delta : float):
-	if position.y > 2000:
+	if position.y > 2000 or Input.is_action_just_pressed("restart"):
 		get_tree().reload_current_scene()
 		return
 
@@ -97,6 +99,13 @@ func _physics_process(delta : float):
 
 	energy = move_toward(energy, 0, energy_decay * delta)
 
+func _process(_delta):
+	queue_redraw()
+
+func _draw():
+	draw_rect(Rect2(-30, -50, 60, 8), Color.BLACK)
+	draw_rect(Rect2(-30, -50, 60 * charge_percent, 8), Color.RED.lerp(Color.GREEN, charge_percent))
+
 func animate(dx : float):
 	dx_accumulator += dx;
 	var diameter : float = $CollisionShape2D.shape.radius * 2.0;
@@ -129,6 +138,12 @@ func shrink():
 		position.y += BIG_RADIUS - SMALL_RADIUS
 	set_size(size.SMALL)
 
+func blocked(dir : Vector2, reach : float):
+	var hit = move_and_collide(dir * reach, true, 0.08, true)
+	if hit and hit.get_normal().dot(-dir) > 0.9:
+		return hit
+	return null
+
 func puff_up():
 	var broke_wall : bool = false
 	var power : float = max(energy * blast_strength, 250.0)
@@ -142,7 +157,7 @@ func puff_up():
 	var reach = BIG_RADIUS - SMALL_RADIUS
 	var push = Vector2.ZERO
 	for dir in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
-		var hit = move_and_collide(dir * reach, true, 0.08, true)
+		var hit = blocked(dir, reach)
 		if hit:
 			var squeeze = reach - hit.get_travel().length()
 			push -= dir * squeeze

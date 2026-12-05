@@ -4,11 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://cmkntw8sqm3qt" path="res://pixil-frame-0 (7).png" id="2"]
 [ext_resource type="Script" path="res://hitbox.gd" id="3"]
 
-[sub_resource type="RectangleShape2D" id="body"]
-size = Vector2(95, 260)
+[sub_resource type="RectangleShape2D" id="handle"]
+size = Vector2(30, 220)
+
+[sub_resource type="RectangleShape2D" id="head"]
+size = Vector2(160, 65)
 
 [sub_resource type="RectangleShape2D" id="hit"]
-size = Vector2(115, 280)
+size = Vector2(180, 115)
 
 [node name="PowerHammer" type="AnimatableBody2D"]
 script = ExtResource("1")
@@ -18,11 +21,15 @@ scale = Vector2(5, 5)
 texture = ExtResource("2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(-7.5, -45)
-shape = SubResource("body")
+position = Vector2(0, -20)
+shape = SubResource("handle")
+
+[node name="Head" type="CollisionShape2D" parent="."]
+position = Vector2(0, 122.5)
+shape = SubResource("head")
 
 [node name="Hitbox" type="Area2D" parent="."]
-position = Vector2(-7.5, -45)
+position = Vector2(0, 137.5)
 script = ExtResource("3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]

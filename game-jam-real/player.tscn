@@ -24,13 +24,6 @@ region_rect = Rect2(0, 0, 32, 32)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1806619319]
 shape = SubResource("CircleShape2D_6kesf")
 
-[node name="Label" type="Label" parent="." unique_id=291134337]
-offset_left = 72.0
-offset_top = -82.0
-offset_right = 97.0
-offset_bottom = -59.0
-text = "0"
-
 [node name="bounceArea" type="Area2D" parent="." unique_id=612017524]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="bounceArea" unique_id=33963648]
