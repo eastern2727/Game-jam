@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://ckpeftn5k03yr"]
 
 [ext_resource type="Script" uid="uid://da5dqs7s3lr3k" path="res://checkpoint.gd" id="1_luqgl"]
+[ext_resource type="Texture2D" uid="uid://cl46x34gplxlv" path="res://flag.png" id="2_flag"]
+[ext_resource type="AudioStream" uid="uid://uh1370lqtjga" path="res://win.wav" id="3_win"]
 
 [sub_resource type="RectangleShape2D" id="zone"]
 size = Vector2(64, 200)
@@ -12,10 +14,13 @@ script = ExtResource("1_luqgl")
 position = Vector2(0, -68)
 shape = SubResource("zone")
 
-[node name="Placeholder" type="ColorRect" parent="." unique_id=762739983]
-offset_left = -32.0
-offset_top = -96.0
-offset_right = 32.0
-offset_bottom = 32.0
-mouse_filter = 2
-color = Color(0.8745098, 0.44313726, 0.14901961, 0.8)
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -32)
+scale = Vector2(2, 2)
+texture = ExtResource("2_flag")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 64)
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_win")
+volume_db = -12.0
