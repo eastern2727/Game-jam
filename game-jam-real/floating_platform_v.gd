@@ -1,7 +1,7 @@
 extends AnimatableBody2D
 
 @export var distance : float = 300
-@export var speed : float = 100
+@export var speed : float = 150
 @export var wait : float = 1
 
 func _ready():
