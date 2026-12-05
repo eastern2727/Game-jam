@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://goal.gd" id="1_goal"]
+[ext_resource type="AudioStream" uid="uid://uh1370lqtjga" path="res://win.wav" id="2_win"]
 
 [sub_resource type="RectangleShape2D" id="zone"]
 size = Vector2(288, 224)
@@ -23,3 +24,7 @@ theme_override_font_sizes/font_size = 96
 text = "YOU WIN!"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="WinSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_win")
+volume_db = -12.0

@@ -91,6 +91,7 @@ func _physics_process(delta : float):
 		var hit_strength = -relative_speed.dot(hit.get_normal())
 		if hit_strength >= hard_hit_threshold and not bounced:
 			energy += (hit_strength - hard_hit_threshold) * impact_energy
+			$ImpactSound.play()
 		if hit_strength> min_bounce and not bounced:
 			velocity+=hit.get_normal() *hit_strength*bounce
 			bounced = true
@@ -134,6 +135,7 @@ func set_size(new_size : size):
 	$CollisionShape2D.shape.radius = radius
 
 func shrink():
+	$CompressSound.play()
 	if is_on_floor():
 		position.y += BIG_RADIUS - SMALL_RADIUS
 	set_size(size.SMALL)
@@ -145,6 +147,7 @@ func blocked(dir : Vector2, reach : float):
 	return null
 
 func puff_up():
+	$ExpandSound.play()
 	var broke_wall : bool = false
 	var power : float = max(energy * blast_strength, 250.0)
 	for obj in $bounceArea.get_overlapping_bodies():

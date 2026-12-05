@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://power_hammer.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://cmkntw8sqm3qt" path="res://pixil-frame-0 (7).png" id="2"]
 [ext_resource type="Script" path="res://hitbox.gd" id="3"]
+[ext_resource type="AudioStream" uid="uid://qm311wjkqw8e" path="res://whoosh.wav" id="4_whoosh"]
+[ext_resource type="AudioStream" uid="uid://51o8fmpms7lt" path="res://hit.wav" id="5_clang"]
 
 [sub_resource type="RectangleShape2D" id="handle"]
 size = Vector2(30, 220)
@@ -34,3 +36,12 @@ script = ExtResource("3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
 shape = SubResource("hit")
+
+[node name="Whoosh" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_whoosh")
+volume_db = -12.0
+max_distance = 1200.0
+
+[node name="Clang" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_clang")
+volume_db = -12.0

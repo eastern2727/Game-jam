@@ -15,5 +15,12 @@ func _ready():
 	$Sprite2D.set_region_rect(Rect2(0, 0, 64, 64))
 	
 	var tween = create_tween().set_loops().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	tween.tween_property(self, "position:y", position.y + drop, slam_time).set_delay(wait)
+	tween.tween_interval(wait)
+	tween.tween_callback($Whoosh.play)
+	tween.tween_property(self, "position:y", position.y + drop, slam_time)
 	tween.tween_property(self, "position:y", position.y, rise_time)
+	$Hitbox.body_entered.connect(_on_hit)
+
+func _on_hit(body):
+	if body.name == "Player":
+		$Clang.play()

@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://1oiws6y547ln" path="res://player.gd" id="1_onrkg"]
 [ext_resource type="Texture2D" uid="uid://bw4r7j13wo2hn" path="res://player.png" id="2_onrkg"]
+[ext_resource type="AudioStream" uid="uid://bfrjpwrll0d74" path="res://pop_reverse.wav" id="3_compress"]
+[ext_resource type="AudioStream" uid="uid://cfm2gifam1t1x" path="res://pop.wav" id="4_expand"]
+[ext_resource type="AudioStream" uid="uid://0ymhg23u4ob3" path="res://impact.wav" id="5_impact"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6kesf"]
 radius = 32.0
@@ -32,3 +35,15 @@ shape = SubResource("CircleShape2D_jk4vh")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1005042050]
 
 [node name="Node2D" type="Node2D" parent="." unique_id=892375693]
+
+[node name="CompressSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_compress")
+volume_db = -12.0
+
+[node name="ExpandSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_expand")
+volume_db = -12.0
+
+[node name="ImpactSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_impact")
+volume_db = -12.0

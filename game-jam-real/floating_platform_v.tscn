@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://floating_platform_v.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://c84bwl66ldmj2" path="res://pixil-frame-0 (10).png" id="2"]
+[ext_resource type="AudioStream" uid="uid://481diq5mn6pe" path="res://platform_hum.wav" id="3_hum"]
 
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(300, 40)
@@ -15,3 +16,8 @@ texture = ExtResource("2")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(10, -15)
 shape = SubResource("body")
+
+[node name="Hum" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_hum")
+volume_db = -12.0
+max_distance = 1200.0
