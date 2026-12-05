@@ -123,9 +123,9 @@ script = ExtResource("8_4c57u")
 
 [node name="RestartHint" type="Label" parent="CanvasLayer" unique_id=939259236]
 offset_left = 100.0
-offset_top = 20.0
+offset_top = 25.0
 offset_right = 600.0
-offset_bottom = 84.0
+offset_bottom = 89.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
 text = "R to return to last checkpoint"
