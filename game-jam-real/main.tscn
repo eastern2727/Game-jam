@@ -103,8 +103,11 @@ position = Vector2(6892, 803)
 distance = 288.0
 
 [node name="Player" parent="." unique_id=681009790 instance=ExtResource("1_ig7tw")]
-position = Vector2(363, 515)
+position = Vector2(289, 513)
 blast_strength = 1.0
+
+[node name="Checkpoint5" parent="." unique_id=504644527 instance=ExtResource("12_dg77c")]
+position = Vector2(282, 604)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1544356192]
 
@@ -131,7 +134,7 @@ theme_override_font_sizes/font_size = 28
 text = "R to return to last checkpoint"
 vertical_alignment = 1
 
-[node name="Checkpoint" parent="." unique_id=504644527 instance=ExtResource("12_dg77c")]
+[node name="Checkpoint" parent="." unique_id=299947958 instance=ExtResource("12_dg77c")]
 position = Vector2(3758, 1088)
 
 [node name="Checkpoint2" parent="." unique_id=1905754887 instance=ExtResource("12_dg77c")]

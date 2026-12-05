@@ -5,19 +5,18 @@
 [ext_resource type="Script" uid="uid://wvo04fi3637y" path="res://hitbox.gd" id="3"]
 [ext_resource type="AudioStream" uid="uid://qm311wjkqw8e" path="res://whoosh.wav" id="4_whoosh"]
 
-[sub_resource type="CapsuleShape2D" id="head"]
-radius = 32.5
-height = 160.0
+[sub_resource type="RectangleShape2D" id="head"]
+size = Vector2(75.5, 164)
 
 [sub_resource type="RectangleShape2D" id="handle"]
-size = Vector2(30, 155)
+size = Vector2(30, 220.5)
 
-[sub_resource type="CapsuleShape2D" id="hit"]
-radius = 36.0
-height = 170.0
+[sub_resource type="RectangleShape2D" id="hit"]
+size = Vector2(69, 76)
 
 [node name="Hammer" type="AnimatableBody2D" unique_id=1631621673]
 script = ExtResource("1")
+swing_time = 1.5
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1731528069]
 position = Vector2(0, 97.5)
@@ -27,12 +26,12 @@ region_enabled = true
 region_rect = Rect2(0, 0, 64, 64)
 
 [node name="Head" type="CollisionShape2D" parent="." unique_id=917105359]
-position = Vector2(0, 220)
+position = Vector2(1, 220)
 rotation = 1.5707964
 shape = SubResource("head")
 
 [node name="Handle" type="CollisionShape2D" parent="." unique_id=482679380]
-position = Vector2(0, 110)
+position = Vector2(0, 77.25)
 shape = SubResource("handle")
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1449947850]
@@ -40,6 +39,7 @@ position = Vector2(0, 220)
 script = ExtResource("3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=190263285]
+position = Vector2(2, -219)
 rotation = 1.5707964
 shape = SubResource("hit")
 

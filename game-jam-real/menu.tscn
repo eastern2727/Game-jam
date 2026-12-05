@@ -60,7 +60,7 @@ custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 48
-text = "Info"
+text = "Extras"
 
 [node name="InfoPanel" type="PanelContainer" parent="." unique_id=1793923369]
 visible = false
@@ -96,7 +96,7 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 48
-text = "Info"
+text = "Extras"
 
 [node name="CloseButton" type="Button" parent="InfoPanel/MarginContainer/VBoxContainer/Header" unique_id=2108875807]
 unique_name_in_owner = true
@@ -117,8 +117,7 @@ text = "About The Game"
 custom_minimum_size = Vector2(740, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
-text = "You are a spherical spirit that has no powers... No fire, no ice, no electricity. Nothing... You can't even jump. What a lame game.
-"
+text = "You are a mysterious orb with the power to hold potential energy, or charge, and release it in pulses. You need to make your way through the temple"
 autowrap_mode = 2
 
 [node name="SecretButton" type="Button" parent="InfoPanel/MarginContainer/VBoxContainer" unique_id=1703494945]
@@ -133,7 +132,7 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_horizontal = 4
-text = "Or can you???"
+text = "We weighed multiple names, including \"Charged Up,\" before settling on \"Pulse.\""
 
 [node name="Control" type="Control" parent="InfoPanel/MarginContainer/VBoxContainer" unique_id=1724704784]
 custom_minimum_size = Vector2(0, 36)
@@ -142,13 +141,13 @@ layout_mode = 2
 [node name="CreditsHeading" type="Label" parent="InfoPanel/MarginContainer/VBoxContainer" unique_id=1886069572]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "Creators:"
+text = "Made for Hack Club Haven/Harvest in two weeks by:"
 
 [node name="CreditsText" type="Label" parent="InfoPanel/MarginContainer/VBoxContainer" unique_id=1022712559]
 custom_minimum_size = Vector2(740, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
-text = "Weston Ma
-Lucy Almedia
-Liam Minnis"
+text = "Weston Ma - Programming and Physics
+Liam Minnis - Programming and Audio
+Lucy Almeida - Art and Additional Programming"
 autowrap_mode = 2
